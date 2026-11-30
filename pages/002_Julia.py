@@ -26,5 +26,5 @@ if st.button("Send"):
 # se clicar no botão de "Voltar"...
 if st.button("Click here to go to page '001_Hylson'"):
     # "vai" para a página inicial
-    st.switch_page("001_Hylson.py")
+    st.switch_page("pages/001_Hylson.py")
     
