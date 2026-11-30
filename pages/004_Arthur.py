@@ -26,5 +26,5 @@ if st.button("ENVIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAR"):
 # se clicar no botão de "Voltar"...
 if st.button("CLIQUE AQUI PARA IR PARA UMA PÁGINA MELHOR: '002_Julia'"):
     # "vai" para a página inicial
-    st.switch_page("002_Julia.py")
+    st.switch_page("pages/002_Julia.py")
     
