@@ -12,7 +12,10 @@ st.markdown(
     <style>
         .stApp {
             background: linear-gradient(135deg, #1a0b2e 0%, #3b1252 45%, #7a1c4b 100%);
-            color: #fff8f0;
+        }
+        .stApp,
+        .stApp * {
+            color: #ffffff !important;
         }
         .cinema-card {
             background: rgba(25, 12, 42, 0.78);
@@ -97,6 +100,66 @@ FILMES = [
             "Dica 1: Um parque temático em uma ilha isolada enfrenta uma falha geral de segurança.",
             "Dica 2: Cientistas recriam criaturas pré-históricas a partir de DNA preservado em âmbar.",
             "Dica 3: O Tiranossauro Rex e os Velociraptors roubam a cena sob direção de Spielberg.",
+        ],
+    },
+    {
+        "titulo": "Harry Potter e a Pedra Filosofal",
+        "opcoes": [
+            "Harry Potter e a Pedra Filosofal",
+            "As Crônicas de Nárnia",
+            "Percy Jackson e o Ladrão de Raios",
+            "Animais Fantásticos e Onde Habitam",
+        ],
+        "dicas": [
+            "Dica 1: Um menino descobre que é famoso no mundo da magia.",
+            "Dica 2: Ele faz amizade com Rony e Hermione ao começar a estudar em Hogwarts.",
+            "Dica 3: Uma pedra lendária e um professor chamado Hagrid são importantes na história.",
+        ],
+    },
+    {
+        "titulo": "Procurando Nemo",
+        "opcoes": ["Procurando Nemo", "A Pequena Sereia", "Shark Tale", "Luca"],
+        "dicas": [
+            "Dica 1: Um pai atravessa o oceano para encontrar seu filho.",
+            "Dica 2: A jornada conta com a ajuda de uma peixinha esquecida chamada Dory.",
+            "Dica 3: Nemo é um pequeno peixe-palhaço que vive em um aquário.",
+        ],
+    },
+    {
+        "titulo": "O Rei Leão",
+        "opcoes": ["Madagascar", "O Rei Leão", "Mogli: O Menino Lobo", "Irmão Urso"],
+        "dicas": [
+            "Dica 1: Um jovem herdeiro precisa encontrar seu lugar no ciclo da vida.",
+            "Dica 2: Timão e Pumba ajudam o protagonista durante sua jornada.",
+            "Dica 3: Simba retorna para enfrentar Scar e recuperar as Terras do Reino.",
+        ],
+    },
+    {
+        "titulo": "De Volta para o Futuro",
+        "opcoes": [
+            "Os Caça-Fantasmas",
+            "De Volta para o Futuro",
+            "O Exterminador do Futuro",
+            "Bill & Ted: Uma Aventura Fantástica",
+        ],
+        "dicas": [
+            "Dica 1: Um adolescente viaja no tempo em um carro modificado.",
+            "Dica 2: O cientista Doc Brown constrói a máquina do tempo.",
+            "Dica 3: Marty McFly precisa garantir que seus pais se conheçam no passado.",
+        ],
+    },
+    {
+        "titulo": "Vingadores: Ultimato",
+        "opcoes": [
+            "Vingadores: Ultimato",
+            "Pantera Negra",
+            "Guardiões da Galáxia",
+            "Homem de Ferro",
+        ],
+        "dicas": [
+            "Dica 1: Os heróis tentam reverter as consequências de um estalo que apagou metade da vida no universo.",
+            "Dica 2: A equipe usa viagens no tempo para reunir as Joias do Infinito.",
+            "Dica 3: Homem de Ferro, Capitão América e Thor participam da batalha final contra Thanos.",
         ],
     },
 ]
