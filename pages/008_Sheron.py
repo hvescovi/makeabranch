@@ -1,6 +1,6 @@
 
-import streamlit as st
 import random
+import streamlit as st
 
 st.set_page_config(
     page_title="POP QUIZ - Divas Edition",
@@ -15,17 +15,32 @@ st.set_page_config(
 PERGUNTAS = [
     {
         "pergunta": "Qual álbum de Billie Eilish contém a música bad guy?",
-        "opcoes": ["Happier Than Ever", "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?", "Hit Me Hard and Soft", "Don't Smile at Me"],
+        "opcoes": [
+            "Happier Than Ever",
+            "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?",
+            "Hit Me Hard and Soft",
+            "Don't Smile at Me"
+        ],
         "resposta": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?"
     },
     {
         "pergunta": "Qual é o nome verdadeiro de Anitta?",
-        "opcoes": ["Larissa de Macedo Machado", "Marina Sena", "Larissa Manoela", "Ludmilla Oliveira"],
+        "opcoes": [
+            "Larissa de Macedo Machado",
+            "Marina Sena",
+            "Larissa Manoela",
+            "Ludmilla Oliveira"
+        ],
         "resposta": "Larissa de Macedo Machado"
     },
     {
         "pergunta": "Quais são as integrantes da dupla ANAVITÓRIA?",
-        "opcoes": ["Ana Caetano e Vitória Falcão", "Ana Clara e Vitória Mendes", "Ana Carolina e Vitória Silva", "Ana Júlia e Vitória Costa"],
+        "opcoes": [
+            "Ana Caetano e Vitória Falcão",
+            "Ana Clara e Vitória Mendes",
+            "Ana Carolina e Vitória Silva",
+            "Ana Júlia e Vitória Costa"
+        ],
         "resposta": "Ana Caetano e Vitória Falcão"
     },
     {
@@ -40,7 +55,12 @@ PERGUNTAS = [
     },
     {
         "pergunta": "Qual é o nome verdadeiro de Lady Gaga?",
-        "opcoes": ["Stefani Germanotta", "Robyn Fenty", "Katheryn Hudson", "Onika Maraj"],
+        "opcoes": [
+            "Stefani Germanotta",
+            "Robyn Fenty",
+            "Katheryn Hudson",
+            "Onika Maraj"
+        ],
         "resposta": "Stefani Germanotta"
     },
     {
@@ -50,12 +70,22 @@ PERGUNTAS = [
     },
     {
         "pergunta": "Qual é o nome do irmão de Billie Eilish e seu principal colaborador musical?",
-        "opcoes": ["Finneas O'Connell", "Harry Styles", "Jack Antonoff", "Shawn Mendes"],
+        "opcoes": [
+            "Finneas O'Connell",
+            "Harry Styles",
+            "Jack Antonoff",
+            "Shawn Mendes"
+        ],
         "resposta": "Finneas O'Connell"
     },
     {
         "pergunta": "Qual cantora é conhecida como Rainha do Axé?",
-        "opcoes": ["Claudia Leitte", "Ivete Sangalo", "Daniela Mercury", "Wanessa Camargo"],
+        "opcoes": [
+            "Claudia Leitte",
+            "Ivete Sangalo",
+            "Daniela Mercury",
+            "Wanessa Camargo"
+        ],
         "resposta": "Ivete Sangalo"
     },
     {
@@ -85,12 +115,22 @@ PERGUNTAS = [
     },
     {
         "pergunta": "Qual é o nome verdadeiro de Rihanna?",
-        "opcoes": ["Robyn Rihanna Fenty", "Amala Dlamini", "Melissa Elliott", "Alicia Keys"],
+        "opcoes": [
+            "Robyn Rihanna Fenty",
+            "Amala Dlamini",
+            "Melissa Elliott",
+            "Alicia Keys"
+        ],
         "resposta": "Robyn Rihanna Fenty"
     },
     {
         "pergunta": "Qual cantora lançou o álbum Hit Me Hard and Soft?",
-        "opcoes": ["Billie Eilish", "Taylor Swift", "Lorde", "Sabrina Carpenter"],
+        "opcoes": [
+            "Billie Eilish",
+            "Taylor Swift",
+            "Lorde",
+            "Sabrina Carpenter"
+        ],
         "resposta": "Billie Eilish"
     },
     {
@@ -105,7 +145,12 @@ PERGUNTAS = [
     },
     {
         "pergunta": "Qual é o nome verdadeiro de Ludmilla?",
-        "opcoes": ["Ludmila Oliveira da Silva", "Larissa Machado", "Ludmilla Costa", "Luísa Gerloff"],
+        "opcoes": [
+            "Ludmila Oliveira da Silva",
+            "Larissa Machado",
+            "Ludmilla Costa",
+            "Luísa Gerloff"
+        ],
         "resposta": "Ludmila Oliveira da Silva"
     },
     {
@@ -135,7 +180,12 @@ PERGUNTAS = [
     },
     {
         "pergunta": "Qual cantora lançou o álbum Short n' Sweet?",
-        "opcoes": ["Sabrina Carpenter", "Olivia Rodrigo", "Dua Lipa", "Tate McRae"],
+        "opcoes": [
+            "Sabrina Carpenter",
+            "Olivia Rodrigo",
+            "Dua Lipa",
+            "Tate McRae"
+        ],
         "resposta": "Sabrina Carpenter"
     },
     {
@@ -145,7 +195,12 @@ PERGUNTAS = [
     },
     {
         "pergunta": "Qual dupla lançou a música Fica?",
-        "opcoes": ["ANAVITÓRIA", "Maiara e Maraisa", "Simone e Simaria", "As Baías"],
+        "opcoes": [
+            "ANAVITÓRIA",
+            "Maiara e Maraisa",
+            "Simone e Simaria",
+            "As Baías"
+        ],
         "resposta": "ANAVITÓRIA"
     },
     {
@@ -201,6 +256,30 @@ h1, h2, h3, p, label {
     margin: 20px 0;
 }
 
+@keyframes shakeError {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-7px); }
+    80% { transform: translateX(7px); }
+}
+
+@keyframes redPulse {
+    0% {
+        background-color: rgba(255, 40, 80, 0.35);
+        box-shadow: 0 0 25px rgba(255, 40, 80, 0.55);
+    }
+    100% {
+        background-color: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+    }
+}
+
+.error-shake {
+    animation: shakeError 0.45s ease-in-out, redPulse 1.1s ease-out;
+    border-color: rgba(255, 75, 110, 0.75) !important;
+}
+
 .stButton button {
     background: linear-gradient(90deg, #ff3eae, #a855f7);
     color: white;
@@ -240,6 +319,9 @@ if "respondida" not in st.session_state:
 if "historico" not in st.session_state:
     st.session_state.historico = []
 
+if "perguntas" not in st.session_state:
+    st.session_state.perguntas = []
+
 # ==============================
 # TELA INICIAL
 # ==============================
@@ -264,15 +346,21 @@ if not st.session_state.iniciado:
         "e internacionais. Todas misturadas!"
     )
 
-    st.write("💖 30 perguntas")
+    st.write(f"💖 {len(PERGUNTAS)} perguntas")
     st.write("🌎 Brasil e mundo")
     st.write("⭐ 10 pontos por acerto")
-    st.write("🎲 Perguntas aleatórias")
+    st.write("🎲 Perguntas e alternativas embaralhadas")
 
     if st.button("COMEÇAR O QUIZ 💋"):
-        st.session_state.perguntas = random.sample(
-            PERGUNTAS, len(PERGUNTAS)
-        )
+        rodada = []
+        for item in random.sample(PERGUNTAS, len(PERGUNTAS)):
+            opcoes_embaralhadas = random.sample(item["opcoes"], len(item["opcoes"]))
+            rodada.append({
+                "pergunta": item["pergunta"],
+                "opcoes": opcoes_embaralhadas,
+                "resposta": item["resposta"]
+            })
+        st.session_state.perguntas = rodada
         st.session_state.iniciado = True
         st.rerun()
 
@@ -285,82 +373,77 @@ elif not st.session_state.finalizado:
     indice = st.session_state.indice
     pergunta = st.session_state.perguntas[indice]
 
-    st.progress(
-        (indice + 1) / len(st.session_state.perguntas)
-    )
+    st.progress((indice + 1) / len(st.session_state.perguntas))
 
     col1, col2 = st.columns(2)
-
-    col1.metric(
-        "⭐ Pontos",
-        st.session_state.pontos
-    )
-
-    col2.metric(
-        "🎤 Pergunta",
-        f"{indice + 1}/{len(st.session_state.perguntas)}"
-    )
-
-    st.markdown(
-        f'<div class="question-card">'
-        f'<h3>💖 {pergunta["pergunta"]}</h3>'
-        f'</div>',
-        unsafe_allow_html=True
-    )
-
-    resposta = st.radio(
-        "Escolha sua resposta:",
-        pergunta["opcoes"],
-        index=None,
-        key=f"resposta_{indice}",
-        disabled=st.session_state.respondida
-    )
+    col1.metric("⭐ Pontos", st.session_state.pontos)
+    col2.metric("🎤 Pergunta", f"{indice + 1}/{len(st.session_state.perguntas)}")
 
     if not st.session_state.respondida:
+        st.markdown(
+            f'<div class="question-card">'
+            f'<h3>💖 {pergunta["pergunta"]}</h3>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+
+        resposta = st.radio(
+            "Escolha sua resposta:",
+            pergunta["opcoes"],
+            index=None,
+            key=f"resposta_{indice}"
+        )
 
         if st.button("CONFIRMAR RESPOSTA ✨"):
-
             if resposta is None:
                 st.warning("Escolha uma alternativa!")
             else:
-                correta = (
-                    resposta == pergunta["resposta"]
-                )
-
+                correta = resposta == pergunta["resposta"]
                 st.session_state.respondida = True
-
                 st.session_state.historico.append({
                     "pergunta": pergunta["pergunta"],
                     "resposta": resposta,
+                    "correta_resposta": pergunta["resposta"],
                     "correta": correta
                 })
-
                 if correta:
                     st.session_state.pontos += 10
-
                 st.rerun()
 
     else:
-
         ultima = st.session_state.historico[-1]
 
+        st.radio(
+            "Sua resposta:",
+            pergunta["opcoes"],
+            index=pergunta["opcoes"].index(ultima["resposta"]),
+            key=f"resposta_{indice}",
+            disabled=True
+        )
+
         if ultima["correta"]:
-            st.success("ARRASOU, DIVA! 💅 Resposta correta!")
-            st.balloons()
-        else:
-            st.error(
-                f"OPS! A resposta correta era: "
-                f"{pergunta['resposta']}"
+            st.markdown(
+                f'<div class="question-card">'
+                f'<h3>💖 {pergunta["pergunta"]}</h3>'
+                f'</div>',
+                unsafe_allow_html=True
             )
+            st.success("ARRASOU, DIVA! 💅 Resposta correta!")
+        else:
+            st.markdown(
+                f'<div class="question-card error-shake">'
+                f'<h3>💔 {pergunta["pergunta"]}</h3>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+            st.toast("Eita! Essa escapou 💔", icon="❌")
+            st.error(f"OPS! A resposta correta era: {pergunta['resposta']}")
 
         if st.button("PRÓXIMA PERGUNTA ➡️"):
-
             st.session_state.indice += 1
             st.session_state.respondida = False
 
-            if st.session_state.indice >= len(
-                st.session_state.perguntas
-            ):
+            if st.session_state.indice >= len(st.session_state.perguntas):
                 st.session_state.finalizado = True
 
             st.rerun()
@@ -372,21 +455,14 @@ elif not st.session_state.finalizado:
 else:
 
     total = len(st.session_state.perguntas)
-    percentual = (
-        st.session_state.pontos / (total * 10)
-    ) * 100
+    percentual = (st.session_state.pontos / (total * 10)) * 100
 
     st.balloons()
 
     st.markdown("## 👑 FIM DO QUIZ!")
 
-    st.metric(
-        "Pontuação final",
-        f"{st.session_state.pontos}/{total * 10}"
-    )
-
+    st.metric("Pontuação final", f"{st.session_state.pontos}/{total * 10}")
     st.progress(percentual / 100)
-
     st.subheader(f"Você acertou {percentual:.0f}%!")
 
     if percentual == 100:
@@ -408,14 +484,13 @@ else:
         else:
             st.write("❌", item["pergunta"])
             st.caption(
-                f"Sua resposta: {item['resposta']}"
+                f"Sua resposta: {item['resposta']} | "
+                f"Correta: {item['correta_resposta']}"
             )
 
     if st.button("JOGAR NOVAMENTE 🔄"):
-
         for chave in list(st.session_state.keys()):
             del st.session_state[chave]
-
         st.rerun()
 
 st.markdown("---")
